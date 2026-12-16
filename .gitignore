@@ -1,0 +1,27 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.vscode/
+
+# Raw datasets
+data/raw/
+
+# Large intermediate datasets
+data/processed/events_clean.csv
+data/processed/item_categories_enriched.csv
+data/processed/item_properties_asof_cutoff.csv
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Temporary analysis scripts
+/testGPU.py
+/src/time_analyze.py
+
+
