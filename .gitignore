@@ -28,3 +28,9 @@ Thumbs.db
 data/processed/user_item_interactions.csv
 
 
+# Generated training data and model matrices
+data/processed/splits/
+
+# Generated recommendation rankings
+results/popularity_ranking.csv
+
