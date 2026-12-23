@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RetailRocket | Recommendation Lab</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">R</div><div><strong>RetailRocket</strong><span>Recommendation lab</span></div></div>
+      <nav aria-label="Dashboard">
+        <button class="nav active" data-page="overview">Overview</button>
+        <button class="nav" data-page="recommend">Recommendations</button>
+        <button class="nav" data-page="metrics">Model evaluation</button>
+        <button class="nav" data-page="history">User activity</button>
+      </nav>
+      <div class="side-footer"><div class="connection"><span id="status-dot"></span><span id="status-text">Connecting…</span></div><a href="/docs" target="_blank" rel="noopener">API documentation ↗</a></div>
+    </aside>
+    <main>
+      <header><div><p class="eyebrow">RetailRocket dataset · 2015</p><h1 id="page-title">Overview</h1></div><span class="dataset-label">Offline experiment</span></header>
+      <div id="global-error" role="alert" class="error" hidden></div>
+      <section id="overview" class="page">
+        <div class="stats" id="overview-stats" aria-live="polite"><div class="loading">Loading dataset summary…</div></div>
+        <div class="layout two">
+          <article class="panel wide"><div class="panel-head"><div><h2>Daily activity</h2><p>Event counts by UTC date</p></div><select aria-label="Activity metric" id="activity-metric"><option value="events">All events</option><option value="views">Views</option><option value="carts">Add to cart</option><option value="transactions">Transactions</option><option value="active_users">Active users</option></select></div><div class="chart-wrap"><canvas id="activity-chart" aria-label="Daily event volume chart"></canvas><div id="activity-loading" class="loading">Loading activity…</div></div></article>
+          <article class="panel"><h2>Interaction mix</h2><p>Share of recorded events</p><div id="mix" class="mix"></div></article>
+        </div>
+        <article class="panel"><h2>Top product categories</h2><p>All events grouped by category at training cutoff; missing categories excluded.</p><div id="categories" class="bars"><div class="loading">Loading categories…</div></div></article>
+      </section>
+      <section id="recommend" class="page" hidden>
+        <article class="panel controls"><form id="recommend-form"><label>User ID<input id="rec-user" type="number" step="1" min="-1" max="2147483647" value="64" required></label><label>Recommendation model<select id="model"><option>Hybrid</option><option>ItemCF</option><option>Content-Based</option><option>Popularity</option><option id="ncf-option" disabled>NeuralCF</option></select></label><label id="alpha-wrap">ItemCF weight <output id="alpha-value">0.50</output><input id="alpha" type="range" min="0" max="1" step="0.05" value="0.5"></label><button class="primary" type="submit">Get recommendations</button></form><p>Recommendations use training-period history only. Enter −1 to try cold start.</p></article>
+        <article class="panel"><div class="panel-head"><div><h2>Top 10 recommendations</h2><p id="rec-detail">Choose a user and model to generate results.</p></div></div><div class="table-wrap" id="rec-result"><p class="empty">No recommendations requested.</p></div></article>
+      </section>
+      <section id="metrics" class="page" hidden>
+        <article class="panel"><div class="panel-head"><div><h2>Offline ranking metrics</h2><p>Test performance at K = 10</p></div><select aria-label="Evaluation metric" id="metric-select"><option value="ndcg">NDCG@10</option><option value="recall">Recall@10</option><option value="precision">Precision@10</option><option value="hit_rate">Hit Rate@10</option></select></div><div class="bars" id="metric-bars"></div></article>
+        <article class="panel"><h2>Model performance</h2><div class="table-wrap" id="metrics-table"></div><p class="note">Sampled evaluation of eligible existing users and training-catalog items. Scores are not online conversion rates.</p></article>
+      </section>
+      <section id="history" class="page" hidden>
+        <article class="panel controls"><form id="history-form"><label>User ID<input id="history-user" type="number" step="1" min="-1" max="2147483647" value="64" required></label><button class="primary" type="submit">Search history</button></form></article>
+        <div class="stats" id="history-stats"></div>
+        <article class="panel"><h2>Recent event history</h2><p>Latest 100 events, shown in UTC. Includes events after the training cutoff.</p><div class="table-wrap" id="history-result"><p class="empty">Search for a user to see their history.</p></div></article>
+      </section>
+      <footer>Anonymous product and user identifiers · No real product names, prices, or images are available.</footer>
+    </main>
+  </div>
+</body>
+</html>

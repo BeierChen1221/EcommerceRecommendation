@@ -249,3 +249,24 @@ Large datasets and intermediate model artifacts are generated locally and exclud
 - Recommendation API development.
 - Interactive frontend and data visualization.
 - Project refactoring and documentation improvements.
+
+## System Implementation and Algorithm Evaluation
+
+- Implemented Neural Collaborative Filtering using
+  PyTorch and CUDA acceleration.
+- Designed a PostgreSQL relational database containing
+  over 2.75 million user interaction records.
+- Implemented database indexing and SQL query optimization.
+- Developed a FastAPI backend and an interactive
+  visualization dashboard.
+- Compared five recommendation algorithms using
+  Precision@10, Recall@10, NDCG@10, and Hit Rate@10.
+- Conducted candidate recall diagnostics and
+  user activity-based performance analysis.
+
+## Ongoing Research and Optimization
+
+- Multi-source candidate retrieval optimization.
+- Context-aware user behavior modeling.
+- Feature engineering and learning-based ranking.
+- Model comparison and ablation experiments.

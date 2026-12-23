@@ -34,3 +34,19 @@ data/processed/splits/
 # Generated recommendation rankings
 results/popularity_ranking.csv
 
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Generated model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Generated sparse matrices and encoders
+data/processed/*.npz
+data/processed/*.pkl
+
+# Logs
+*.log
